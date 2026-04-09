@@ -1,0 +1,50 @@
+@use "base/variables" as v; 
+@use "base/mixins" as m;
+
+.video {
+    position: relative;
+    min-height: 50rem;
+    max-height: 70rem;
+    overflow: hidden;
+    .overlay{
+        position: absolute;
+        background: linear-gradient(
+            270deg,
+            rgba(v.$morado, 50%),
+            rgba(darken(v.$morado, 10%), 80%)
+            
+        );
+        inset: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    video {
+        display: block;
+        width: auto;
+        @include m.desktop {
+            width: 100%;
+        }
+    }
+}
+
+.contenido-video {
+    h2 {
+        color: v.$blanco;
+        font-size: 8rem;
+        margin: 0;
+    }
+    
+    p {
+        color: v.$blanco;
+        font-size: 3rem;
+        font-weight: bold;
+        background-color: v.$rosa;
+        display: inline-block;
+        padding: 1rem 2rem;
+        margin: 0;
+
+    }
+}
